@@ -1,0 +1,17 @@
+{
+  "UploadToYapi": "上传到 YAPI",
+  "UploadToYapiJson5": "以 Json5 方式上传到 YAPI",
+  "Open YAPI URL": "打开 YAPI 地址",
+  "Copy YAPI URL": "复制 YAPI 地址",
+  "Open": "打开",
+  "Copy": "复制",
+  "Copies the uploaded YAPI category URL so it can be pasted.": "上传成功后复制 YAPI 分类地址，便于粘贴。",
+  "YApi URL": "YApi 地址",
+  "Account": "账户",
+  "Password": "密码",
+  "SteamaX YAPI": "SteamaX YAPI",
+  "YAPI server address, for example https://yapi.example.com": "YAPI 服务地址，例如 https://yapi.example.com",
+  "YAPI login account or email": "YAPI 登录账户或邮箱",
+  "YAPI login password": "YAPI 登录密码",
+  "Upload Java Spring MVC and Dubbo APIs to YAPI. Reads yapi.xml, parses controller source, and syncs interface docs.": "将 Java Spring MVC 与 Dubbo 接口上传到 YAPI。读取 yapi.xml，解析控制器源码并同步接口文档。"
+}

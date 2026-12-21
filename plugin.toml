@@ -1,0 +1,74 @@
+id = "streamax.yaix"
+name = "SteamaX YAPI"
+version = "0.1.0"
+description = "Upload Java Spring MVC and Dubbo APIs to YAPI. Reads yapi.xml, parses controller source, and syncs interface docs."
+authors = ["streamax"]
+homepage = "https://www.streamax.com"
+license = "Apache-2.0"
+categories = ["tools", "frameworks"]
+change-notes = "0.1.0 — 首次发布。读取 yapi.xml，将 Java Spring / Dubbo 接口上传到 YAPI。"
+engines.openidea = "^1.24"
+wasm = "dist/plugin.wasm"
+
+[capabilities]
+required = ["project.read", "editor.read", "storage", "clipboard"]
+optional = ["code.semantics", "net:setting:yapiUrl", "net.http:setting:yapiUrl"]
+
+[capabilities.reasons]
+"project.read" = "Reads Java sources and yapi.xml in the open project."
+"editor.read" = "Reads the focused Java file, caret and selection to decide which APIs to upload."
+"storage" = "Caches YAPI login cookies between uploads."
+"clipboard" = "Copies the uploaded YAPI category URL so it can be pasted."
+"code.semantics" = "Uses the Java language server to resolve types when it is ready."
+"net:setting:yapiUrl" = "Calls the YAPI server configured in plugin settings over HTTPS."
+"net.http:setting:yapiUrl" = "Calls the YAPI server configured in plugin settings over HTTP."
+
+[contributes.settings]
+schema = "settings.schema.json"
+title = "SteamaX YAPI"
+
+[[contributes.commands]]
+id = "upload-to-yapi"
+title = "UploadToYapi"
+category = "YAPI"
+when = "editorFocus && editorLangId == java"
+
+[[contributes.commands]]
+id = "upload-to-yapi-json5"
+title = "UploadToYapiJson5"
+category = "YAPI"
+when = "editorFocus && editorLangId == java"
+
+[[contributes.commands]]
+id = "open-yapi-url"
+title = "Open YAPI URL"
+category = "YAPI"
+hidden = true
+
+[[contributes.commands]]
+id = "copy-yapi-url"
+title = "Copy YAPI URL"
+category = "YAPI"
+hidden = true
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "upload-to-yapi"
+submenu = "Uploadyapi"
+when = "editorLangId == java"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "upload-to-yapi-json5"
+submenu = "Uploadyapi"
+when = "editorLangId == java"
+
+[[contributes.keymaps]]
+command = "upload-to-yapi"
+key = "Alt+U"
+mac = "Meta+U"
+
+[[contributes.keymaps]]
+command = "upload-to-yapi-json5"
+key = "Ctrl+Alt+U"
+mac = "Meta+Alt+U"

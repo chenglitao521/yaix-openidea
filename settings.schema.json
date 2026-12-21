@@ -1,0 +1,22 @@
+{
+  "properties": {
+    "yapiUrl": {
+      "type": "string",
+      "title": "YApi URL",
+      "description": "YAPI server address, for example https://yapi.example.com",
+      "default": ""
+    },
+    "account": {
+      "type": "string",
+      "title": "Account",
+      "description": "YAPI login account or email",
+      "default": ""
+    },
+    "password": {
+      "type": "string",
+      "title": "Password",
+      "description": "YAPI login password",
+      "default": ""
+    }
+  }
+}

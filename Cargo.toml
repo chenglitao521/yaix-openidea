@@ -1,0 +1,24 @@
+[package]
+name = "yaix-openidea"
+version = "0.1.0"
+edition = "2021"
+description = "OpenIDEA plugin that uploads Java APIs to YAPI"
+license = "Apache-2.0"
+
+# A plugin builds on its own, outside any IDE workspace.
+# The vendored SDK is its own workspace and is only a path dependency.
+[workspace]
+exclude = ["vendor/openidea-plugin"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+openidea-plugin = { path = "vendor/openidea-plugin" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
