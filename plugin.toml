@@ -1,12 +1,12 @@
 id = "streamax.yaix"
 name = "SteamaX YAPI"
-version = "0.1.0"
+version = "0.1.1"
 description = "Upload Java Spring MVC and Dubbo APIs to YAPI. Reads yapi.xml, parses controller source, and syncs interface docs."
 authors = ["streamax"]
 homepage = "https://www.streamax.com"
 license = "Apache-2.0"
 categories = ["tools", "frameworks"]
-change-notes = "0.1.0 — 首次发布。读取 yapi.xml，将 Java Spring / Dubbo 接口上传到 YAPI。"
+change-notes = "0.1.1 — 测试数据改为示例地址，不再包含内网地址和本机路径。"
 engines.openidea = "^1.24"
 wasm = "dist/plugin.wasm"
 

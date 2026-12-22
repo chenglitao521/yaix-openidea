@@ -1,6 +1,6 @@
 [package]
 name = "yaix-openidea"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "OpenIDEA plugin that uploads Java APIs to YAPI"
 license = "Apache-2.0"

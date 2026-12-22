@@ -407,15 +407,15 @@ mod tests {
         let xml = r#"
         <project version="4">
             <component name="yapi">
-                <option name="projectToken">abc</option>
-                <option name="projectId">1962</option>
-                <option name="yapiUrl">http://192.168.150.124:3000</option>
+                <option name="projectToken">example-token</option>
+                <option name="projectId">1001</option>
+                <option name="yapiUrl">https://yapi.example.com</option>
                 <option name="projectType">api</option>
             </component>
         </project>
         "#;
         let config = read_from_xml(xml, None).unwrap();
-        assert_eq!(config.project_id, "1962");
+        assert_eq!(config.project_id, "1001");
         assert_eq!(config.project_type, "api");
         assert!(config.is_validate());
         assert!(config.update_api_desc);
@@ -427,24 +427,24 @@ mod tests {
         <yapi>
             <projectId>1</projectId>
             <projectType>api</projectType>
-            <project name="bus-station-server">
-                <projectId>1962</projectId>
-                <returnClass>com.streamax.bus.web.WebResult</returnClass>
+            <project name="demo-server">
+                <projectId>1001</projectId>
+                <returnClass>com.example.web.WebResult</returnClass>
             </project>
         </yapi>
         "#;
-        let config = read_from_xml(xml, Some("bus-station-server")).unwrap();
-        assert_eq!(config.project_id, "1962");
-        assert_eq!(config.return_class, "com.streamax.bus.web.WebResult");
+        let config = read_from_xml(xml, Some("demo-server")).unwrap();
+        assert_eq!(config.project_id, "1001");
+        assert_eq!(config.return_class, "com.example.web.WebResult");
         assert_eq!(config.project_type, "api");
     }
 
     #[test]
     fn config_candidates_walk_up() {
-        let file = r"C:\workspaces\bus-station\bus-station-server\src\main\java\demo\A.java";
-        let root = r"C:\workspaces\bus-station";
+        let file = r"/projects/demo/demo-server/src/main/java/demo/A.java";
+        let root = r"/projects/demo";
         let candidates = find_config_candidates(file, root);
-        assert!(candidates.iter().any(|p| p.ends_with("bus-station-server/src/main/resources/yapi.xml")));
-        assert!(candidates.iter().any(|p| p.ends_with("bus-station/yapi.xml")));
+        assert!(candidates.iter().any(|p| p.ends_with("demo-server/src/main/resources/yapi.xml")));
+        assert!(candidates.iter().any(|p| p.ends_with("demo/yapi.xml")));
     }
 }

@@ -45,7 +45,7 @@ mod tests {
     const YAPI_XML: &str = r#"
         <project version="4">
             <component name="yapi">
-                <option name="projectId">1962</option>
+                <option name="projectId">1001</option>
                 <option name="projectType">api</option>
             </component>
         </project>
@@ -128,7 +128,7 @@ public class TestController {
             "calls={calls:?} notes={:?}",
             host.notifications()
         );
-        let expected = "http://127.0.0.1:3000/project/1962/interface/api/cat_11";
+        let expected = "http://127.0.0.1:3000/project/1001/interface/api/cat_11";
         assert!(
             host.notifications()
                 .iter()

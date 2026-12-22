@@ -40,7 +40,7 @@ YAPI 账户和密码保存在插件设置中，登录时只提交给该 YAPI 主
 
 1. 打开 **设置 › 插件**。
 2. 打开右上角齿轮菜单，选择 **从插件包文件安装…**。
-3. 选中签名包 `streamax.yaix-0.1.0.oiplugin`。
+3. 选中签名包 `streamax.yaix-0.1.1.oiplugin`。
 4. 在授权对话框中允许插件运行，并批准上表中的能力。
 5. 打开 **设置 › 插件 › SteamaX YAPI**，填写 YAPI 地址、账户、密码并应用。首次应用地址时，批准该主机的网络访问。
 6. 打开带 `yapi.xml` 的模块中的 Java 文件，右键 **Uploadyapi › UploadToYapi**，或按 `Alt+U`。
@@ -64,8 +64,8 @@ openidea-plugin check
 签名打包时使用发布者自己的密钥，不要把密钥放进仓库：
 
 ```powershell
-openidea-plugin pack . --key streamax.key --publisher streamax --out dist/streamax.yaix-0.1.0.oiplugin
-openidea-plugin check dist/streamax.yaix-0.1.0.oiplugin
+openidea-plugin pack . --key streamax.key --publisher streamax --out dist/streamax.yaix-0.1.1.oiplugin
+openidea-plugin check dist/streamax.yaix-0.1.1.oiplugin
 ```
 
 ## 测试
